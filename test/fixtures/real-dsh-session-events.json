@@ -1,0 +1,564 @@
+[
+  {
+    "type": "agent/inbox/spliced",
+    "seq": 0,
+    "time": 1795287709296,
+    "data": {
+      "target": "next-turn",
+      "start": 0,
+      "inserted": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "下雨了，在干嘛呢"
+            }
+          ],
+          "source": {
+            "kind": "user"
+          },
+          "role": "user",
+          "id": "05ee4529-caf7-477c-8f39-c1abaeae0d18"
+        }
+      ]
+    }
+  },
+  {
+    "type": "turn/start",
+    "seq": 1,
+    "time": 1795287709297,
+    "data": {
+      "turn": 1
+    }
+  },
+  {
+    "type": "agent/inbox/spliced",
+    "seq": 2,
+    "time": 1795287709297,
+    "data": {
+      "target": "next-turn",
+      "start": 0,
+      "removedCount": 1,
+      "inserted": []
+    }
+  },
+  {
+    "type": "step/start",
+    "seq": 3,
+    "time": 1795287709299,
+    "data": {
+      "turn": 1,
+      "step": 1
+    }
+  },
+  {
+    "type": "system/message",
+    "seq": 4,
+    "time": 1795287709300,
+    "data": {
+      "turn": 1,
+      "step": 1,
+      "message": {
+        "role": "system",
+        "content": [
+          {
+            "type": "text",
+            "text": "You are a coding agent powered by the mock-chat model.\n\nDefault suffix\n\nPROBE_DYNAMIC"
+          }
+        ],
+        "source": {
+          "kind": "system-prompt"
+        },
+        "id": "ce87861a-5743-413b-8b12-7650c62c85cf"
+      }
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "user/message",
+    "seq": 5,
+    "time": 1795287709300,
+    "data": {
+      "content": [
+        {
+          "type": "text",
+          "text": "下雨了，在干嘛呢"
+        }
+      ],
+      "source": {
+        "kind": "user"
+      },
+      "role": "user",
+      "id": "05ee4529-caf7-477c-8f39-c1abaeae0d18"
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "user/message",
+    "seq": 6,
+    "time": 1795287709300,
+    "data": {
+      "content": [
+        {
+          "type": "text",
+          "text": "<system-reminder>\nThe following information describes your current session:\n\nSynthetic runtime context mentioning 手账 书店\n</system-reminder>"
+        }
+      ],
+      "source": {
+        "kind": "runtime-context",
+        "form": "snapshot",
+        "sections": [
+          {
+            "name": "host:ctx",
+            "text": "Synthetic runtime context mentioning 手账 书店"
+          }
+        ]
+      },
+      "role": "user",
+      "id": "6ed3023c-1e41-4398-9d91-0b3a76a8ad96"
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "request/header",
+    "seq": 7,
+    "time": 1795287709301,
+    "data": {
+      "header": {
+        "config": {
+          "provider": "mock",
+          "model": "mock-chat"
+        },
+        "tools": [
+          {
+            "name": "echo_tool",
+            "description": "mock tool",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "q": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "reason": "initial"
+    }
+  },
+  {
+    "type": "request/context",
+    "seq": 8,
+    "time": 1795287709301,
+    "data": {
+      "provider": "mock",
+      "model": "mock-chat"
+    }
+  },
+  {
+    "type": "assistant/message",
+    "seq": 9,
+    "time": 1795287709303,
+    "data": {
+      "turn": 1,
+      "step": 1,
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "reasoning",
+            "text": "思考：手账和书店"
+          },
+          {
+            "type": "tool-call",
+            "id": "call_1",
+            "name": "echo_tool",
+            "arguments": "{\"q\":\"海边\"}"
+          }
+        ],
+        "source": {
+          "kind": "model",
+          "provider": "mock",
+          "model": "mock-chat"
+        },
+        "id": "1c783c02-1021-46be-95f7-55b3a066b4ed"
+      },
+      "stream": [
+        {
+          "type": "chunk",
+          "time": 1795287709302,
+          "chunk": {
+            "type": "block-start",
+            "index": 0,
+            "blockType": "reasoning"
+          }
+        },
+        {
+          "type": "reasoning-chunks",
+          "time0": 1795287709302,
+          "index": 0,
+          "dt": [],
+          "texts": [
+            "思考：手账和书店"
+          ]
+        },
+        {
+          "type": "chunk",
+          "time": 1795287709302,
+          "chunk": {
+            "type": "block-end",
+            "index": 0,
+            "block": {
+              "type": "reasoning",
+              "text": "思考：手账和书店"
+            }
+          }
+        },
+        {
+          "type": "chunk",
+          "time": 1795287709302,
+          "chunk": {
+            "type": "block-start",
+            "index": 1,
+            "blockType": "tool-call"
+          }
+        },
+        {
+          "type": "tool-call-chunks",
+          "time0": 1795287709302,
+          "index": 1,
+          "dt": [],
+          "id": "call_1",
+          "name": "echo_tool",
+          "args": [
+            "{\"q\":\"海边\"}"
+          ]
+        },
+        {
+          "type": "chunk",
+          "time": 1795287709302,
+          "chunk": {
+            "type": "block-end",
+            "index": 1,
+            "block": {
+              "type": "tool-call",
+              "id": "call_1",
+              "name": "echo_tool",
+              "arguments": "{\"q\":\"海边\"}"
+            }
+          }
+        },
+        {
+          "type": "chunk",
+          "time": 1795287709302,
+          "chunk": {
+            "type": "finish",
+            "reason": "tool-calls"
+          }
+        }
+      ]
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "tool/call",
+    "seq": 10,
+    "time": 1795287709304,
+    "data": {
+      "turn": 1,
+      "step": 1,
+      "callId": "call_1",
+      "name": "echo_tool",
+      "arguments": "{\"q\":\"海边\"}"
+    }
+  },
+  {
+    "type": "tool/result",
+    "seq": 11,
+    "time": 1795287709305,
+    "data": {
+      "turn": 1,
+      "step": 1,
+      "message": {
+        "role": "tool",
+        "source": {
+          "kind": "tool",
+          "callId": "call_1"
+        },
+        "toolCallId": "call_1",
+        "content": [
+          {
+            "type": "text",
+            "text": "tool result mentioning 书店 手账 海边"
+          }
+        ],
+        "isError": false,
+        "id": "e6bcc155-cb75-4233-aa9f-18b08c8e477b"
+      }
+    },
+    "sourceEventSeqs": [
+      10
+    ],
+    "surfaceOp": "append"
+  },
+  {
+    "type": "step/end",
+    "seq": 12,
+    "time": 1795287709305,
+    "data": {
+      "turn": 1,
+      "step": 1
+    }
+  },
+  {
+    "type": "step/start",
+    "seq": 13,
+    "time": 1795287709306,
+    "data": {
+      "turn": 1,
+      "step": 2
+    }
+  },
+  {
+    "type": "assistant/message",
+    "seq": 14,
+    "time": 1795287709306,
+    "data": {
+      "turn": 1,
+      "step": 2,
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "刚从外面逛回来呢，今天下雨街上挺安静的~"
+          }
+        ],
+        "source": {
+          "kind": "model",
+          "provider": "mock",
+          "model": "mock-chat"
+        },
+        "id": "3e2bc2d6-a224-458c-a03c-120356256888"
+      },
+      "stream": [
+        {
+          "type": "chunk",
+          "time": 1795287709306,
+          "chunk": {
+            "type": "block-start",
+            "index": 0,
+            "blockType": "text"
+          }
+        },
+        {
+          "type": "text-chunks",
+          "time0": 1795287709306,
+          "index": 0,
+          "dt": [],
+          "texts": [
+            "刚从外面逛回来呢，今天下雨街上挺安静的~"
+          ]
+        },
+        {
+          "type": "chunk",
+          "time": 1795287709306,
+          "chunk": {
+            "type": "block-end",
+            "index": 0,
+            "block": {
+              "type": "text",
+              "text": "刚从外面逛回来呢，今天下雨街上挺安静的~"
+            }
+          }
+        },
+        {
+          "type": "chunk",
+          "time": 1795287709306,
+          "chunk": {
+            "type": "finish",
+            "reason": "stop"
+          }
+        }
+      ]
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "step/end",
+    "seq": 15,
+    "time": 1795287709306,
+    "data": {
+      "turn": 1,
+      "step": 2
+    }
+  },
+  {
+    "type": "turn/end",
+    "seq": 16,
+    "time": 1795287709306,
+    "data": {
+      "turn": 1,
+      "reason": {
+        "kind": "completed"
+      }
+    }
+  },
+  {
+    "type": "agent/inbox/spliced",
+    "seq": 17,
+    "time": 1795287709307,
+    "data": {
+      "target": "next-turn",
+      "start": 0,
+      "inserted": [
+        {
+          "content": [
+            {
+              "type": "text",
+              "text": "晚饭吃什么呀"
+            }
+          ],
+          "source": {
+            "kind": "user"
+          },
+          "role": "user",
+          "id": "00957521-b629-4164-be72-7f90cf76a0ee"
+        }
+      ]
+    }
+  },
+  {
+    "type": "turn/start",
+    "seq": 18,
+    "time": 1795287709307,
+    "data": {
+      "turn": 2
+    }
+  },
+  {
+    "type": "agent/inbox/spliced",
+    "seq": 19,
+    "time": 1795287709307,
+    "data": {
+      "target": "next-turn",
+      "start": 0,
+      "removedCount": 1,
+      "inserted": []
+    }
+  },
+  {
+    "type": "step/start",
+    "seq": 20,
+    "time": 1795287709307,
+    "data": {
+      "turn": 2,
+      "step": 1
+    }
+  },
+  {
+    "type": "user/message",
+    "seq": 21,
+    "time": 1795287709307,
+    "data": {
+      "content": [
+        {
+          "type": "text",
+          "text": "晚饭吃什么呀"
+        }
+      ],
+      "source": {
+        "kind": "user"
+      },
+      "role": "user",
+      "id": "00957521-b629-4164-be72-7f90cf76a0ee"
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "assistant/message",
+    "seq": 22,
+    "time": 1795287709307,
+    "data": {
+      "turn": 2,
+      "step": 1,
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "想吃盐面包配热红茶！"
+          }
+        ],
+        "source": {
+          "kind": "model",
+          "provider": "mock",
+          "model": "mock-chat"
+        },
+        "id": "a5946d08-9ddf-4de9-ace0-5a020ea9cb94"
+      },
+      "stream": [
+        {
+          "type": "chunk",
+          "time": 1795287709307,
+          "chunk": {
+            "type": "block-start",
+            "index": 0,
+            "blockType": "text"
+          }
+        },
+        {
+          "type": "text-chunks",
+          "time0": 1795287709307,
+          "index": 0,
+          "dt": [],
+          "texts": [
+            "想吃盐面包配热红茶！"
+          ]
+        },
+        {
+          "type": "chunk",
+          "time": 1795287709307,
+          "chunk": {
+            "type": "block-end",
+            "index": 0,
+            "block": {
+              "type": "text",
+              "text": "想吃盐面包配热红茶！"
+            }
+          }
+        },
+        {
+          "type": "chunk",
+          "time": 1795287709307,
+          "chunk": {
+            "type": "finish",
+            "reason": "stop"
+          }
+        }
+      ]
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "step/end",
+    "seq": 23,
+    "time": 1795287709307,
+    "data": {
+      "turn": 2,
+      "step": 1
+    }
+  },
+  {
+    "type": "turn/end",
+    "seq": 24,
+    "time": 1795287709307,
+    "data": {
+      "turn": 2,
+      "reason": {
+        "kind": "completed"
+      }
+    }
+  }
+]

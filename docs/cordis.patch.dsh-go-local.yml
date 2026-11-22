@@ -1,0 +1,45 @@
+# DSH-GO Local Mode (Android PRoot arm64-v8a) — cordis.patch.yml 示例
+#
+# 方式一（推荐）：通过 DSH 插件管理器 / CLI 从 GitHub 安装本插件后，仅需保留下方 `- id: chara-v2` 配置段即可。
+# 方式二（单文件零依赖挂载）：下载 dist/index.js 与角色卡到手机 PRoot 目录后，使用下方 `- insert:` 写法：
+#   1. dist/index.js         -> /root/.dsh/plugins/dsh-plugin-chara-v2/index.js
+#   2. character_card.json   -> /root/.dsh/chara-data/card/character_card.json (或 .png)
+#
+# 注意：Cordis Loader 不会展开 name 字段里的 "~"，单文件挂载时请填绝对 file:// URL
+# （若 PRoot 内用户名不是 root，请将 /root 替换为 `echo $HOME` 的实际输出）。
+
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+    personaPrefix: ''
+    personaSuffix: ''
+
+- id: harness-dev-context
+  disabled: true
+
+- insert:
+    - id: chara-v2
+      name: 'file:///root/.dsh/plugins/dsh-plugin-chara-v2/index.js'
+      config:
+        cardPath: '~/.dsh/chara-data/card/character_card.json'
+        # 可选：附加 SillyTavern / V2 外部世界书 JSON（支持多文件，惰性热重载）
+        # extraLorebooks:
+        #   - '~/.dsh/chara-data/lorebooks/world-extra.json'
+        userName: '你'
+        scopeMode: 'global'
+        stripHarnessIdentity: true
+        stripSections:
+          - 'deployment:persona-prefix'
+          - 'harness:source'
+          - 'app:web-surface'
+        dynamicChannel: 'section'
+        enableDynamicLorebook: true
+        maxScanDepth: 30              # 手机端适当收窄扫描窗口，降低每轮 assemble 开销
+        enableMemoryBridge: true
+        enableEnvContext: true
+        timezone: 'Asia/Shanghai'
+        # 可选：外部脚本定期写入的天气摘要文件（JSON {"weather":"小雨 14°C"} 或纯文本首行）
+        # weatherFilePath: '~/.dsh/chara-data/weather.json'
+        styleAnchor: >-
+          [写作提醒：以第一人称自然口语回复，避免输出星号或括号动作旁白与客服套话。]

@@ -1,0 +1,59 @@
+{
+  "name": "dsh-plugin-chara-v2",
+  "version": "0.1.0",
+  "description": "Headless, zero-dependency, lazy-reload Character Card V2/V3 & Lorebook plugin for DeepSeek Harness (DSH)",
+  "author": "Runa",
+  "license": "MIT",
+  "homepage": "https://github.com/lunaticruna/dsh-plugin-chara-v2#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lunaticruna/dsh-plugin-chara-v2.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lunaticruna/dsh-plugin-chara-v2/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "character-card-v2",
+    "sillytavern",
+    "lorebook",
+    "roleplay"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-bundle.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+    "verify": "npm run typecheck && npm test && npm run build && npm run check"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "esbuild": "^0.28.2",
+    "schemastery": "^3.18.0",
+    "typescript": "^7.0.2"
+  }
+}
