@@ -95,10 +95,10 @@ dsh-plugin-chara-v2/
 
 ```bash
 # 为目标 Profile 安装
-dsh plugin --profile companion add github:lunaticruna/dsh-plugin-chara-v2
+dsh plugin --profile companion add github:lunaria-atelier/dsh-plugin-chara-v2
 ```
 
-也可在 DSH Web UI / `DSH-GO` 的插件管理器中直接填入 `github:lunaticruna/dsh-plugin-chara-v2` 安装。
+也可在 DSH Web UI / `DSH-GO` 的插件管理器中直接填入 `github:lunaria-atelier/dsh-plugin-chara-v2` 安装。
 
 安装后插件默认以**待机状态**启动（`cardPath` 留空时不注入、不报错），你可以在 DSH 插件设置界面填入角色卡路径，或在 Profile 的 `cordis.patch.yml` 中覆写 `- id: chara-v2` 配置。
 
