@@ -30,7 +30,7 @@
 
 ```bash
 # 在 PRoot 内为指定 Profile 安装
-dsh plugin --profile companion add github:lunaticruna/dsh-plugin-chara-v2
+dsh plugin --profile companion add github:lunaria-atelier/dsh-plugin-chara-v2
 ```
 
 安装完成后，在 DSH 设置界面填入 `cardPath`，或在 `~/.dsh/profiles/companion/cordis.patch.yml` 中覆写 `- id: chara-v2` 配置项即可。
@@ -43,7 +43,7 @@ dsh plugin --profile companion add github:lunaticruna/dsh-plugin-chara-v2
 mkdir -p ~/.dsh/plugins/dsh-plugin-chara-v2 ~/.dsh/chara-data/card
 
 # 从 GitHub 获取单文件产物
-curl -fsSL https://raw.githubusercontent.com/lunaticruna/dsh-plugin-chara-v2/main/dist/index.js \
+curl -fsSL https://raw.githubusercontent.com/lunaria-atelier/dsh-plugin-chara-v2/main/dist/index.js \
   -o ~/.dsh/plugins/dsh-plugin-chara-v2/index.js
 ```
 
